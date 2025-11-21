@@ -1,0 +1,220 @@
+:root {
+    /* PALET WARNA: Silent Hill Inspired */
+    --c-black: #080808;       /* Hitam nyaris total */
+    --c-dark-grey: #1a1a1a;   /* Abu-abu gelap untuk background elemen */
+    --c-fog: #b0c4b1;         /* Putih tulang kehijauan (Fog) */
+    --c-rust: #8a3324;        /* Merah bata / Darah kering */
+    --c-blood: #4a0d0d;       /* Merah gelap untuk bayangan */
+    
+    --font-main: 'Special Elite', cursive; /* Font mesin tik */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--c-black);
+    color: var(--c-fog);
+    font-family: var(--font-main);
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* Agar efek visual nanti tidak membuat scrollbar */
+}
+
+/* CONTAINER UTAMA */
+.horror-container {
+    width: 90%;
+    max-width: 450px;
+    text-align: center;
+    position: relative;
+    z-index: 10; /* Memastikan konten di atas layer efek (noise/scanlines) */
+    padding: 2rem;
+    border: 1px solid #222; /* Border yang sangat samar */
+    background: rgba(10, 10, 10, 0.6); /* Semi transparan */
+}
+
+/* TYPOGRAPHY */
+h1 {
+    font-size: 2.5rem;
+    color: var(--c-rust);
+    text-transform: uppercase;
+    letter-spacing: 4px; /* Jarak antar huruf lebar -> kesan mencekam */
+    margin-bottom: 0.5rem;
+    text-shadow: 3px 3px 0px var(--c-black); /* Efek timbul kasar */
+    border-bottom: 2px solid var(--c-rust);
+    display: inline-block;
+    padding-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 0.9rem;
+    color: var(--c-fog);
+    opacity: 0.6;
+    margin-bottom: 2.5rem;
+    font-style: italic;
+}
+
+/* UTILITY CLASS */
+.result-hidden {
+    display: none; /* Kita sembunyikan hasil dulu */
+}
+
+/* --- VISUAL EFFECTS LAYER (NOISE & ATMOSPHERE) --- */
+
+/* 1. Static Noise (Butiran TV Rusak) */
+.overlay-noise {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* PENTING: Agar kita bisa klik elemen di bawahnya */
+    z-index: 2;
+    opacity: 0.08; /* Atur transparansi agar tidak terlalu mengganggu */
+    /* SVG Noise Pattern simple */
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* 2. Scanlines (Garis Horizontal TV Tabung) */
+.overlay-scanline {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 3;
+    background: linear-gradient(
+        to bottom,
+        rgba(255,255,255,0),
+        rgba(255,255,255,0) 50%,
+        rgba(0,0,0,0.2) 50%,
+        rgba(0,0,0,0.2)
+    );
+    background-size: 100% 4px; /* Ukuran garis scanline */
+}
+
+/* 3. Vignette (Sudut Gelap) */
+.vignette {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 4;
+    background: radial-gradient(circle, transparent 50%, rgba(0,0,0,0.8) 100%);
+}
+
+/* --- UI ELEMENTS (INPUT & BUTTON) --- */
+
+.form-group {
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--c-rust);
+    margin-bottom: 5px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 2px solid #444;
+    color: var(--c-fog);
+    font-family: var(--font-main);
+    font-size: 1.1rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+/* Efek Fokus: Border berubah merah saat diketik */
+input[type="text"]:focus {
+    border-color: var(--c-rust);
+    background: rgba(138, 51, 36, 0.1); /* Sedikit tint merah */
+    box-shadow: 0 0 10px rgba(138, 51, 36, 0.3);
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    background-color: var(--c-rust);
+    color: var(--c-black);
+    border: none;
+    font-family: var(--font-main);
+    font-weight: bold;
+    font-size: 1.2rem;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.1s;
+    position: relative;
+}
+
+/* Efek Hover: Invert warna & Glitch kecil */
+button:hover {
+    background-color: var(--c-fog);
+    color: var(--c-rust);
+    transform: scale(0.98); /* Tombol sedikit mengecil */
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+/* Area Hasil */
+#resultContainer {
+    margin-top: 2rem;
+    border-top: 1px dashed var(--c-rust); /* Garis putus-putus pemisah */
+    padding-top: 1.5rem;
+    animation: fadeIn 2s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* --- GLITCH EFFECT --- */
+/* Kelas ini akan kita tambahkan ke H2 hasil via JavaScript nanti */
+.glitch-active {
+    position: relative;
+    animation: glitch-anim 0.3s infinite;
+    color: var(--c-rust);
+}
+
+@keyframes glitch-anim {
+    0% { 
+        text-shadow: 2px 0 var(--c-fog), -2px 0 var(--c-blood);
+        transform: translate(0, 0);
+    }
+    25% { 
+        text-shadow: -2px 0 var(--c-blood), 2px 0 var(--c-fog);
+        transform: translate(-2px, 2px);
+    }
+    50% { 
+        text-shadow: 2px 0 var(--c-fog), -2px 0 var(--c-blood);
+        transform: translate(2px, -2px);
+    }
+    75% { 
+        text-shadow: -2px 0 var(--c-blood), 2px 0 var(--c-fog);
+        transform: translate(-2px, 2px);
+    }
+    100% { 
+        text-shadow: 2px 0 var(--c-fog), -2px 0 var(--c-blood);
+        transform: translate(0, 0);
+    }
+}
+

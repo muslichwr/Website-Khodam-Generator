@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cek Khodam | The Truth</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="overlay-noise"></div>
+    <div class="overlay-scanline"></div>
+    <div class="vignette"></div>
+
+    <main class="horror-container">
+        <header>
+            <h1>CEK KHODAM</h1>
+            <p class="subtitle">Siapa yang bersemayam di dalam dirimu?</p>
+        </header>
+
+        <section class="input-section">
+            <div class="form-group">
+                <label for="nameInput">MASUKKAN NAMA</label>
+                <input type="text" id="nameInput" placeholder="Ketik nama..." autocomplete="off">
+            </div>
+            
+            <button id="checkButton" type="button">MANIFESTASI</button>
+        </section>
+
+        <section id="resultContainer" class="result-hidden">
+            <div class="glitch-wrapper">
+                <h2 id="khodamName"></h2>
+            </div>
+            <p id="khodamDesc"></p>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
